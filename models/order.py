@@ -25,4 +25,7 @@ class Order:
             "total": self.total
         }
 
-    
+    @classmethod
+    def from_dict(cls, d):
+        return cls(d["id"], d["buyer_id"], d["listing_id"],
+                   d["quantity"], d["total"])
