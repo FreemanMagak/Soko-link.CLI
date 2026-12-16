@@ -25,4 +25,7 @@ class Manager:
             "orders": [o.to_dict() for o in self.orders]
         })
 
+    def new_id(self, items):
+        return max([i.id for i in items], default=0) + 1
+
     
