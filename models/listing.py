@@ -34,3 +34,9 @@ class Listing:
             "quantity": self.quantity,
             "price": self.price
         }
+
+    @classmethod
+    def from_dict(cls, d):
+        return cls(d["id"], d["farmer_id"], 
+                   d["crop"], d["quantity"], 
+                   d["price"])
