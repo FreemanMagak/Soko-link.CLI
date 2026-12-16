@@ -11,3 +11,7 @@ class Farmer(User):
         data = super().to_dict()
         data['location'] = self.location
         return data
+
+    @classmethod
+    def from_dict(cls, d):
+        return cls(d["id"], d["name"], d["email"], d["location"])
