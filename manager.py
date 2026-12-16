@@ -28,4 +28,10 @@ class Manager:
     def new_id(self, items):
         return max([i.id for i in items], default=0) + 1
 
+    def find(self, items, item_id):
+        for item in items:
+            if item.id == item_id:
+                return item
+        raise ValueError("ID not found.")
+
     
