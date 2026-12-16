@@ -48,3 +48,8 @@ class Manager:
         farmer = Farmer(self.new_id(self.farmers), name, email, location.strip())
         self.farmers.append(farmer)
         self.save()
+
+    def add_buyer(self, name, email, business_type):
+        buyer = Buyer(self.new_id(self.buyers), name, email, business_type)
+        self.buyers.append(buyer)
+        self.save()
