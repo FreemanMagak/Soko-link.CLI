@@ -90,3 +90,7 @@ class Manager:
         self.orders.append(order)
         self.save()
         return order
+
+    def order_for_buyer(self, buyer_id):
+        self.find(self.buyers, buyer_id)
+        return [o for o in self.orders if o.buyer_id == buyer_id]
