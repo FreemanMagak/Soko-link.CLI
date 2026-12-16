@@ -15,3 +15,14 @@ class Order:
         if value <= 0:
             raise ValueError("Quantity cannot be zero or negative.")
         self._quantity = value
+
+    def to_dict(self):
+        return {
+            "id": self.order_id,
+            "buyer_id": self.buyer_id,
+            "listing_id": self.listing_id,
+            "quantity": self.quantity,
+            "total": self.total
+        }
+
+    
