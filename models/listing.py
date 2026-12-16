@@ -1,7 +1,17 @@
 class Listing:
-    def __init__(self, listings_id, farmer_id, crop, price, buyer_ids=None):
+    def __init__(self, listings_id, farmer_id, crop, quantity, price):
         self.listings_id = listings_id
         self.farmer_id = farmer_id
         self.crop = crop
+        self.quantity = quantity
         self.price = price
-        self.buyer_ids = buyer_ids or []
+
+    @property
+    def quantity(self):
+        return self._quantity
+
+    @quantity.setter
+    def quantity(self, value):
+        if value < 0:
+            raise ValueError("Quantity cannot be negative.")
+        self._quantity = value
