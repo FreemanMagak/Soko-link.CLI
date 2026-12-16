@@ -28,7 +28,7 @@ class Listing:
 
     def to_dict(self):
         return {
-            "id": self.id,
+            "id": self.listings_id,
             "farmer_id": self.farmer_id,
             "crop": self.crop,
             "quantity": self.quantity,
