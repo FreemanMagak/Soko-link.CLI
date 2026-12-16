@@ -78,3 +78,15 @@ class Manager:
         self.listings.remove(listing)
         self.orders = [o for o in self.orders if o.listing_id != listing_id]
         self.save()
+
+    def place_order(self, buyer_id, listing_id, quantity):
+        self.find(self.buyers, buyer_id)
+        listing = self.find(self.listings, listing_id)
+        order = Order(self.new_id(self.orders), buyer_id, listing_id
+                      , quantity, quantity * listing.price)
+        if quantity > listing.quantity:
+            raise ValueError(f"Only {listing.quantity}Kg available.")
+        listing.quantity = listing.quantity - quantity
+        self.orders.append(order)
+        self.save()
+        return order
