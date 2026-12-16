@@ -53,3 +53,15 @@ class Manager:
         buyer = Buyer(self.new_id(self.buyers), name, email, business_type)
         self.buyers.append(buyer)
         self.save()
+
+    def add_listing(self, farmer_id, crop, quantity, price):
+        self.find(self.farmers, farmer_id)
+        if quantity <= 0:
+            raise ValueError("Quantity must be greater than zero.")
+        if price < 0:
+            raise ValueError("Price cannot be negative.")
+        listing = Listing(
+            self.new_id(self.listings), farmer_id, crop, quantity, price
+        )
+        self.listings.append(listing)
+        self.save()
