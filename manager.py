@@ -65,3 +65,8 @@ class Manager:
         )
         self.listings.append(listing)
         self.save()
+
+    def update_price(self, farmer_id, listing_id, price):
+        listing = self.find_owned_listing(farmer_id, listing_id)
+        listing.price = price
+        self.save()
