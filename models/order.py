@@ -5,3 +5,13 @@ class Order:
         self.listing_id = listing_id
         self.quantity = quantity
         self.total = total
+
+    @property
+    def quantity(self):
+        return self._quantity
+
+    @quantity.setter
+    def quantity(self, value):
+        if value <= 0:
+            raise ValueError("Quantity cannot be zero or negative.")
+        self._quantity = value
