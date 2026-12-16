@@ -34,4 +34,12 @@ class Manager:
                 return item
         raise ValueError("ID not found.")
 
+    def find_owned_listing(self, farmer_id, listing_id):
+        self.find(self.farmers, farmer_id)
+        listing = self.find(self.listings, listing_id)
+        if listing.farmer_id != farmer_id:
+            raise ValueError("Only the farmer who owns "
+                             "this listing can do that.")
+        return listing
+
     
