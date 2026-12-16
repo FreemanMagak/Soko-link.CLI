@@ -13,3 +13,15 @@ class User:
         if value.strip() == "":
             raise ValueError("Name cannot be empty.")
         self.name = value.strip()
+
+    @property
+    def email(self):
+        return self._email
+
+    @email.setter
+    def email(self, value):
+        if "@" not in value or ".com" not in value:
+            raise ValueError("Email must contain '@' and '.com'.")
+        self._email = value.strip()
+
+    
