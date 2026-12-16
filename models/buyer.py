@@ -10,3 +10,7 @@ class Buyer(User):
         data = super().to_dict()
         data['business_type'] = self.business_type
         return data
+
+    @classmethod
+    def from_dict(cls, d):
+        return cls(d["id"], d["name"], d["email"], d["business_type"])
