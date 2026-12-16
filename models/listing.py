@@ -15,3 +15,22 @@ class Listing:
         if value < 0:
             raise ValueError("Quantity cannot be negative.")
         self._quantity = value
+
+    @property
+    def price(self):
+        return self._price
+
+    @price.setter
+    def price(self, value):
+        if value < 0:
+            raise ValueError("Price cannot be negative.")
+        self._price = value
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "farmer_id": self.farmer_id,
+            "crop": self.crop,
+            "quantity": self.quantity,
+            "price": self.price
+        }
