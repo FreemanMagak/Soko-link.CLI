@@ -24,4 +24,5 @@ class User:
             raise ValueError("Email must contain '@' and '.com'.")
         self._email = value.strip()
 
-    
+    def to_dict(self):
+        return {"id": self.user_id, "name": self.name, "email": self.email}
