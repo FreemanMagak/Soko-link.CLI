@@ -45,7 +45,9 @@ class Manager:
     def add_farmer(self, name, email, location):
         if location.strip() == "":
             raise ValueError("Location cannot be empty.")
-        farmer = Farmer(self.new_id(self.farmers), name, email, location.strip())
+        farmer = Farmer(
+            self.new_id(self.farmers), name, email, location.strip()
+        )
         self.farmers.append(farmer)
         self.save()
 
@@ -69,4 +71,10 @@ class Manager:
     def update_price(self, farmer_id, listing_id, price):
         listing = self.find_owned_listing(farmer_id, listing_id)
         listing.price = price
+        self.save()
+
+    def delete_listing(self, farmer_id, listing_id):
+        listing = self.find_owned_listing(farmer_id, listing_id)
+        self.listings.remove(listing)
+        self.orders = [o for o in self.orders if o.listing_id != listing_id]
         self.save()
