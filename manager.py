@@ -82,8 +82,10 @@ class Manager:
     def place_order(self, buyer_id, listing_id, quantity):
         self.find(self.buyers, buyer_id)
         listing = self.find(self.listings, listing_id)
-        order = Order(self.new_id(self.orders), buyer_id, listing_id
-                      , quantity, quantity * listing.price)
+        order = Order(
+            self.new_id(self.orders), buyer_id, listing_id,
+            quantity, quantity * listing.price
+        )
         if quantity > listing.quantity:
             raise ValueError(f"Only {listing.quantity}Kg available.")
         listing.quantity = listing.quantity - quantity
@@ -91,6 +93,13 @@ class Manager:
         self.save()
         return order
 
-    def order_for_buyer(self, buyer_id):
+    def orders_for_buyer(self, buyer_id):
         self.find(self.buyers, buyer_id)
         return [o for o in self.orders if o.buyer_id == buyer_id]
+
+    def orders_for_farmer(self, farmer_id):
+        self.find(self.farmers, farmer_id)
+        my_listing_ids = [
+            li.id for li in self.listings if li.farmer_id == farmer_id
+        ]
+        return [o for o in self.orders if o.listing_id in my_listing_ids]
