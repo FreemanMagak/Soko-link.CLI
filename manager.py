@@ -8,7 +8,21 @@ from models.order import Order
 class Manager:
     def __init__(self):
         data = storage.load()
-        self.farmers = [Farmer.from_dict(d) for d in data.get("farmers", [])]
-        self.buyers = [Buyer.from_dict(d) for d in data.get("buyers", [])]
-        self.listings = [Listing.from_dict(d) for d in data.get("listings", [])]
-        self.orders = [Order.from_dict(d) for d in data.get("orders", [])]
+        self.farmers = [
+            Farmer.from_dict(d) for d in data.get("farmers", [])]
+        self.buyers = [
+            Buyer.from_dict(d) for d in data.get("buyers", [])]
+        self.listings = [
+            Listing.from_dict(d) for d in data.get("listings", [])]
+        self.orders = [
+            Order.from_dict(d) for d in data.get("orders", [])]
+
+    def save(self):
+        storage.save({
+            "farmers": [f.to_dict() for f in self.farmers],
+            "buyers": [b.to_dict() for b in self.buyers],
+            "listings": [li.to_dict() for li in self.listings],
+            "orders": [o.to_dict() for o in self.orders]
+        })
+
+    
