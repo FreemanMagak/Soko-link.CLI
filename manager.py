@@ -42,4 +42,9 @@ class Manager:
                              "this listing can do that.")
         return listing
 
-    
+    def add_farmer(self, name, email, location):
+        if location.strip() == "":
+            raise ValueError("Location cannot be empty.")
+        farmer = Farmer(self.new_id(self.farmers), name, email, location.strip())
+        self.farmers.append(farmer)
+        self.save()
