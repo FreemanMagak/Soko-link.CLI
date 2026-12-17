@@ -19,13 +19,26 @@ def ask_number(text):
         raise ValueError("Please enter a number.")
 
 
+def format_number(value):
+    if value == int(value):
+        return str(int(value))
+    return str(value)
+
+
 def view_listings(m):
-    if not m.listings:
-        print("No listings yet.")
+    available = [li for li in m.listings if li.quantity > 0]
+    if not available:
+        print("No listings available.")
+        return
+
+    print("Available listings:")
     for li in m.listings:
+        if li.quantity <= 0:
+            continue
         farmer = m.find(m.farmers, li.farmer_id)
         print(
-            f"[{li.id}] {li.crop} - {li.quantity}kg at KES {li.price}/kg | "
+            f"[{li.id}] {li.crop} - {format_number(li.quantity)}kg at "
+            f"KES {format_number(li.price)}/kg | "
             f"{farmer.name}, {farmer.location}"
         )
 

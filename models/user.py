@@ -5,14 +5,18 @@ class User:
         self.email = email
 
     @property
+    def id(self):
+        return self.user_id
+
+    @property
     def name(self):
-        return self.name
+        return self._name
 
     @name.setter
     def name(self, value):
         if value.strip() == "":
             raise ValueError("Name cannot be empty.")
-        self.name = value.strip()
+        self._name = value.strip()
 
     @property
     def email(self):

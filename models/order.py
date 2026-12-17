@@ -7,6 +7,10 @@ class Order:
         self.total = total
 
     @property
+    def id(self):
+        return self.order_id
+
+    @property
     def quantity(self):
         return self._quantity
 

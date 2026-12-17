@@ -7,6 +7,10 @@ class Listing:
         self.price = price
 
     @property
+    def id(self):
+        return self.listings_id
+
+    @property
     def quantity(self):
         return self._quantity
 

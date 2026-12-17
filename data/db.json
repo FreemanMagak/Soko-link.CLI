@@ -1,16 +1,51 @@
 {
   "$schema": "./node_modules/json-server/schema.json",
-  
   "farmers": [
-
+    {
+      "id": 1,
+      "name": "freeman",
+      "email": "freeman@gmail.com",
+      "location": "Nairobi"
+    }
   ],
   "buyers": [
-    
+    {
+      "id": 1,
+      "name": "John",
+      "email": "John@gmail.com",
+      "business_type": "personal"
+    }
   ],
   "listings": [
-
+    {
+      "id": 1,
+      "farmer_id": 1,
+      "crop": "maize",
+      "quantity": 100.0,
+      "price": 100.0
+    },
+    {
+      "id": 2,
+      "farmer_id": 1,
+      "crop": "rice",
+      "quantity": 380.0,
+      "price": 50.0
+    }
   ],
-  "orders":[
-    
+  "orders": [
+    {
+      "id": 1,
+      "buyer_id": 1,
+      "listing_id": 1,
+      "quantity": 100.0,
+      "total": 5000.0
+    },
+    {
+      "id": 2,
+      "buyer_id": 1,
+      "listing_id": 2,
+      "quantity": 20.0,
+      "total": 1000.0
+    }
   ]
 }
